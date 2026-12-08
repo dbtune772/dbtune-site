@@ -263,6 +263,32 @@
   .rate .star:active{transform:translateY(1px)}
   .tst-actions{display:grid;gap:8px;margin-top:4px}
   .tst-actions .btn{font-size:13.5px;padding:0 12px}
+  .tst-top{justify-content:flex-start}
+  .tst-badge{margin-left:auto}
+  .tst-del{flex:none;height:26px;padding:0 9px;border:1px solid #e0342b;border-radius:7px;background:#e0342b;color:#fff;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1;cursor:pointer}
+  .tst-del:hover{background:#c22a22;border-color:#c22a22}
+  .tst-del[disabled]{opacity:.55;cursor:not-allowed}
+  .tst-card.is-gone{opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s}
+  .tst-submit{height:48px;font-size:15px;border-radius:11px}
+  .tst-loading .tst-quote{color:#8e959e;font-weight:600}
+  .tst-alt{margin-top:12px;border-top:1px dashed var(--line-2);padding-top:12px}
+  .tst-alt summary{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none;letter-spacing:-.01em}
+  .tst-alt summary::-webkit-details-marker{display:none}
+  .tst-alt summary::before{content:'＋ ';font-weight:800;color:var(--brand)}
+  .tst-alt[open] summary::before{content:'− '}
+  .tst-alt .tst-actions{margin-top:10px}
+  .tst-alt .msg-preview{margin-top:10px}
+  .tst-admin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:16px}
+  .tst-admin-toggle{height:30px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#a3aab3;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer}
+  .tst-admin-toggle:hover{color:var(--muted);border-color:var(--line-2);background:#fff}
+  .tst-admin-pin{display:flex;gap:6px;align-items:center;padding:6px;border:1px solid var(--line-2);border-radius:11px;background:#fff;box-shadow:0 10px 22px -18px rgba(18,24,33,.6)}
+  .tst-admin-pin input{width:86px;height:34px;padding:0 8px;border:1px solid var(--line-2);border-radius:8px;background:#fdfcfa;color:var(--ink);font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.16em;text-align:center}
+  .tst-admin-pin input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(255,90,31,.12)}
+  .tst-admin-pin button{height:34px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .tst-admin-pin .tst-admin-ok{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tst-admin-state{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border:1px solid #f6d2cc;border-radius:9px;background:#fff3f1;color:#b23a30;font-size:11.5px;font-weight:700;line-height:1.4}
+  .tst-admin-state button{padding:0;border:0;background:none;color:#7d848d;font-family:inherit;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer}
+  .tst-admin-toggle[hidden],.tst-admin-pin[hidden],.tst-admin-state[hidden]{display:none !important}
 
   /* ---------- inquiry ---------- */
   .inq-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 16px;box-shadow:var(--shadow)}
@@ -908,32 +934,17 @@
     <div class="sec-head reveal">
       <span class="kicker">One Line Review</span>
       <h2>고객 한 줄 후기</h2>
-      <p>허위 후기 없이, 실제 출고·시공 고객님께서 보내주신 <b>한 줄만</b> 대표 확인 후 올립니다.</p>
+      <p>실제 출고·시공 고객님께서 남겨 주신 <b>한 줄 후기</b>입니다. 남겨 주시면 바로 올라가고, 대표가 확인해 정리합니다.</p>
     </div>
 
     <div class="tst-wrap">
-      <div class="tst-grid reveal">
-        <article class="tst-card is-real">
-          <div class="tst-top">
-            <span class="tst-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
-            <span class="tst-badge">실제 후기</span>
-          </div>
-          <p class="tst-quote">“출고 후에도 끝까지 신경 써주셔서 감사합니다.”</p>
-          <p class="tst-meta"><b>더 뉴 K9 3.8 AWD 알선 출고</b><br>출고 고객님 · 2026.12</p>
-        </article>
-
-        <article class="tst-card tst-empty">
+      <div class="tst-grid reveal" id="tstGrid">
+        <article class="tst-card tst-empty tst-loading">
           <div class="tst-top">
             <span class="tst-stars" aria-hidden="true">☆☆☆☆☆</span>
           </div>
-          <p class="tst-quote">다음 후기, 이 자리에 올라갑니다.</p>
-          <p class="tst-meta">출고·시공 후 한 줄 보내주시면 확인 후 게시합니다.</p>
-        </article>
-
-        <article class="tst-card tst-cta">
-          <b>한 줄 남겨 주세요</b>
-          <p>전화·카톡으로 받은 후기도 좋습니다. 보내주신 내용은 대표가 직접 읽습니다.</p>
-          <a class="btn btn-brand" href="#tstForm">후기 남기기</a>
+          <p class="tst-quote">후기를 불러오는 중입니다.</p>
+          <p class="tst-meta">잠시만 기다려 주세요.</p>
         </article>
       </div>
 
@@ -941,15 +952,15 @@
         <form id="tstForm" novalidate>
           <div class="tst-fhead">
             <b>한 줄 후기 남기기</b>
-            <span>보내주신 후기는 대표 확인 후 홈페이지에 올라갑니다.</span>
+            <span>보내주신 후기는 바로 홈페이지에 올라갑니다. (대표 확인 후 정리)</span>
           </div>
           <div class="field">
             <label for="tName">성함 또는 닉네임 <span>(예: 안산 김OO)</span></label>
-            <input id="tName" name="tname" type="text" placeholder="성함 또는 닉네임" autocomplete="off">
+            <input id="tName" name="tname" type="text" maxlength="30" placeholder="성함 또는 닉네임" autocomplete="off">
           </div>
           <div class="field">
             <label for="tService">이용 서비스 · 차종 <span>(예: K9 출고 / 데이라이트 수리)</span></label>
-            <input id="tService" name="tservice" type="text" placeholder="예: K9 출고, 데이라이트 수리" autocomplete="off">
+            <input id="tService" name="tservice" type="text" maxlength="50" placeholder="예: K9 출고, 데이라이트 수리" autocomplete="off">
           </div>
           <div class="field">
             <label id="tRateLabel">만족도</label>
@@ -963,15 +974,21 @@
           </div>
           <div class="field">
             <label for="tText">한 줄 후기</label>
-            <textarea id="tText" name="ttext" rows="3" placeholder="받으신 서비스는 어떠셨나요? 한 줄만 적어 주세요."></textarea>
+            <textarea id="tText" name="ttext" rows="3" maxlength="300" placeholder="받으신 서비스는 어떠셨나요? 한 줄만 적어 주세요."></textarea>
           </div>
 
           <div class="tst-actions">
-            <a class="btn btn-brand" id="tSmsBtn" href="sms:01051191576">문자로 후기 보내기</a>
-            <a class="btn btn-kakao" id="tKakaoBtn" href="https://open.kakao.com/o/seXPrhsb" target="_blank" rel="noopener">내용 복사 후 카톡으로 보내기</a>
+            <button type="submit" class="btn btn-brand btn-block tst-submit" id="tstSubmit">후기 바로 올리기</button>
           </div>
 
-          <div class="msg-preview" id="tPreview" aria-live="polite"></div>
+          <details class="tst-alt">
+            <summary>문자·카톡으로 보내고 싶어요</summary>
+            <div class="tst-actions">
+              <a class="btn btn-brand" id="tSmsBtn" href="sms:01051191576">문자로 후기 보내기</a>
+              <a class="btn btn-kakao" id="tKakaoBtn" href="https://open.kakao.com/o/seXPrhsb" target="_blank" rel="noopener">내용 복사 후 카톡으로 보내기</a>
+            </div>
+            <div class="msg-preview" id="tPreview" aria-live="polite"></div>
+          </details>
 
           <p class="inq-note">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -979,6 +996,16 @@
           </p>
         </form>
       </div>
+    </div>
+
+    <div class="tst-admin">
+      <button type="button" class="tst-admin-toggle" id="tstAdminToggle">관리자 삭제</button>
+      <form class="tst-admin-pin" id="tstAdminPin" hidden>
+        <input id="tstPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="관리자 PIN" autocomplete="off">
+        <button type="submit" class="tst-admin-ok">확인</button>
+        <button type="button" id="tstAdminCancel">취소</button>
+      </form>
+      <span class="tst-admin-state" id="tstAdminState" hidden>관리자 모드 · 카드의 <b>삭제</b>를 누르면 바로 지워집니다. <button type="button" id="tstAdminExit">나가기</button></span>
     </div>
   </div>
 </section>
@@ -1646,6 +1673,12 @@
   });
 
   /* ---------- one-line testimonials ---------- */
+  var SB_URL = 'https://jhaudexwscnmionpwxug.supabase.co';
+  var SB_KEY = 'sb_publishable_zY22Rlwq3LD0pxMwR_XQxA_L1sDiEmR';
+  var ADMIN_PIN = '1576';
+  var SB_READ = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+  var SB_WRITE = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+
   var tName = document.getElementById('tName');
   var tService = document.getElementById('tService');
   var tText = document.getElementById('tText');
@@ -1654,12 +1687,40 @@
   var tSmsBtn = document.getElementById('tSmsBtn');
   var tKakaoBtn = document.getElementById('tKakaoBtn');
   var tPreview = document.getElementById('tPreview');
+  var tstGrid = document.getElementById('tstGrid');
+  var tstForm = document.getElementById('tstForm');
+  var tstSubmit = document.getElementById('tstSubmit');
+  var adminToggle = document.getElementById('tstAdminToggle');
+  var adminPinBox = document.getElementById('tstAdminPin');
+  var adminPinInput = document.getElementById('tstPin');
+  var adminState = document.getElementById('tstAdminState');
   var tstRating = 5;
+  var tstItems = [];
+  var tstAdmin = false;
+  var tstSending = false;
 
   function starStr(n) {
     var s = '';
     for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆';
     return s;
+  }
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function kstMonth(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit' }).formatToParts(d);
+      var y = '', m = '';
+      p.forEach(function (x) { if (x.type === 'year') y = x.value; if (x.type === 'month') m = x.value; });
+      if (y && m) return y + '.' + m;
+    } catch (err) { /* Intl 미지원 시 아래로 */ }
+    return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2);
   }
 
   function setRating(n) {
@@ -1707,11 +1768,152 @@
     }, function () { /* 복사가 안 되면 카톡만 열린다 */ });
   });
 
-  document.getElementById('tstForm').addEventListener('submit', function (e) {
+  var TST_CTA = '<article class="tst-card tst-cta"><b>한 줄 남겨 주세요</b>' +
+    '<p>오늘 받으신 서비스는 어떠셨나요? 한 줄이 다음 고객님께 큰 도움이 됩니다.</p>' +
+    '<a class="btn btn-brand" href="#tstForm">후기 남기기</a></article>';
+
+  function tstCard(r) {
+    var rating = Math.min(5, Math.max(1, parseInt(r.rating, 10) || 5));
+    var badge = r.badge || '고객 후기';
+    var month = r.created_at ? kstMonth(r.created_at) : '';
+    var del = tstAdmin && r.id ? '<button type="button" class="tst-del" data-del="' + esc(r.id) + '">삭제</button>' : '';
+    return '<article class="tst-card is-real"' + (r.id ? ' data-id="' + esc(r.id) + '"' : '') + '>' +
+      '<div class="tst-top">' +
+        '<span class="tst-stars" role="img" aria-label="별점 5점 만점에 ' + rating + '점">' + starStr(rating) + '</span>' +
+        '<span class="tst-badge">' + esc(badge) + '</span>' + del +
+      '</div>' +
+      '<p class="tst-quote">“' + esc(r.content) + '”</p>' +
+      '<p class="tst-meta"><b>' + esc(r.car_service) + '</b><br>' + esc(r.name) + (month ? ' · ' + esc(month) : '') + '</p>' +
+    '</article>';
+  }
+
+  function renderTst() {
+    var html = tstItems.map(tstCard).join('');
+    if (!tstItems.length) {
+      html = '<article class="tst-card tst-empty"><div class="tst-top"><span class="tst-stars" aria-hidden="true">☆☆☆☆☆</span></div>' +
+        '<p class="tst-quote">아직 등록된 후기가 없습니다.</p>' +
+        '<p class="tst-meta">첫 한 줄 후기를 남겨 주세요.</p></article>';
+    }
+    tstGrid.innerHTML = html + TST_CTA;
+  }
+
+  function loadTst() {
+    fetch(SB_URL + '/rest/v1/reviews?select=id,name,car_service,rating,content,badge,created_at&order=created_at.desc&limit=12', { headers: SB_READ })
+      .then(function (res) {
+        if (!res.ok) throw new Error('load ' + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        tstItems = Array.isArray(rows) ? rows : [];
+        renderTst();
+      })
+      .catch(function () {
+        tstGrid.innerHTML = '<article class="tst-card tst-empty"><div class="tst-top"><span class="tst-stars" aria-hidden="true">☆☆☆☆☆</span></div>' +
+          '<p class="tst-quote">후기를 불러오지 못했습니다.</p>' +
+          '<p class="tst-meta">잠시 후 새로고침하시거나, 문자·카톡으로 보내주셔도 됩니다.</p></article>' + TST_CTA;
+      });
+  }
+
+  tstForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!tText.value.trim()) { tText.focus(); toast('한 줄 후기를 적어 주시면 바로 보낼 수 있어요.'); return; }
-    window.location.href = 'sms:' + PHONE + '?body=' + encodeURIComponent(buildTstMessage());
+    if (tstSending) return;
+    var name = tName.value.trim().replace(/\s+/g, ' ');
+    var service = tService.value.trim().replace(/\s+/g, ' ');
+    var content = tText.value.trim();
+    if (!name) { tName.focus(); toast('성함 또는 닉네임을 적어 주세요.'); return; }
+    if (!service) { tService.focus(); toast('이용하신 서비스나 차종을 적어 주세요.'); return; }
+    if (content.length < 2) { tText.focus(); toast('한 줄 후기를 2자 이상 적어 주세요.'); return; }
+    if (content.length > 300) { toast('후기는 300자까지 쓸 수 있어요.'); return; }
+
+    tstSending = true;
+    tstSubmit.disabled = true;
+    tstSubmit.textContent = '올리는 중…';
+
+    fetch(SB_URL + '/rest/v1/reviews', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify({ name: name, car_service: service, rating: tstRating, content: content })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('insert ' + res.status);
+      return res.json();
+    }).then(function (rows) {
+      var row = rows && rows[0];
+      if (row) { tstItems.unshift(row); renderTst(); }
+      tText.value = '';
+      refreshTst();
+      toast('후기가 바로 올라갔어요. 감사합니다.');
+    }).catch(function () {
+      toast('후기를 올리지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }).then(function () {
+      tstSending = false;
+      tstSubmit.disabled = false;
+      tstSubmit.textContent = '후기 바로 올리기';
+    });
   });
+
+  tstGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-del]') : null;
+    if (!btn || !tstAdmin) return;
+    var id = btn.getAttribute('data-del');
+    if (!id) return;
+    btn.disabled = true;
+    fetch(SB_URL + '/rest/v1/rpc/delete_review', {
+      method: 'POST',
+      headers: SB_WRITE,
+      body: JSON.stringify({ target_id: id, admin_pin: ADMIN_PIN })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('delete ' + res.status);
+      return res.json();
+    }).then(function () {
+      tstItems = tstItems.filter(function (r) { return r.id !== id; });
+      renderTst();
+      toast('후기를 삭제했어요.');
+    }).catch(function () {
+      btn.disabled = false;
+      toast('삭제하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  });
+
+  function setAdmin(on) {
+    tstAdmin = on;
+    adminToggle.hidden = on;
+    adminState.hidden = !on;
+    adminPinBox.hidden = true;
+    adminPinInput.value = '';
+    renderTst();
+  }
+
+  adminToggle.addEventListener('click', function () {
+    adminToggle.hidden = true;
+    adminPinBox.hidden = false;
+    adminPinInput.value = '';
+    adminPinInput.focus();
+  });
+
+  document.getElementById('tstAdminCancel').addEventListener('click', function () {
+    adminPinBox.hidden = true;
+    adminPinInput.value = '';
+    adminToggle.hidden = false;
+  });
+
+  adminPinBox.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (adminPinInput.value.trim() !== ADMIN_PIN) {
+      adminPinInput.value = '';
+      adminPinInput.focus();
+      toast('PIN이 맞지 않습니다.');
+      return;
+    }
+    setAdmin(true);
+    toast('관리자 모드입니다. 카드의 삭제 버튼으로 정리할 수 있어요.');
+  });
+
+  document.getElementById('tstAdminExit').addEventListener('click', function () {
+    setAdmin(false);
+    toast('관리자 모드에서 나왔습니다.');
+  });
+
+  loadTst();
 
   /* ---------- calculator ---------- */
   var priceEl = document.getElementById('carPrice');
