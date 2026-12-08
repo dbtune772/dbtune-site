@@ -1712,6 +1712,56 @@
     });
   }
 
+  /* 후기 카드에 표시할 때만 이름 가운데를 별표로 가린다. DB에는 원본 이름이 그대로 남는다. */
+  var REVIEW_REGION = {
+    '서울': 1, '부산': 1, '대구': 1, '인천': 1, '광주': 1, '대전': 1, '울산': 1, '세종': 1,
+    '수원': 1, '성남': 1, '의정부': 1, '안양': 1, '부천': 1, '광명': 1, '평택': 1, '안산': 1,
+    '과천': 1, '오산': 1, '시흥': 1, '군포': 1, '의왕': 1, '하남': 1, '용인': 1, '파주': 1,
+    '이천': 1, '안성': 1, '김포': 1, '화성': 1, '양주': 1, '포천': 1, '여주': 1, '동두천': 1,
+    '춘천': 1, '원주': 1, '강릉': 1, '속초': 1, '청주': 1, '충주': 1, '천안': 1, '아산': 1,
+    '전주': 1, '익산': 1, '군산': 1, '목포': 1, '여수': 1, '순천': 1, '포항': 1, '구미': 1,
+    '경주': 1, '안동': 1, '창원': 1, '김해': 1, '양산': 1, '진주': 1, '통영': 1, '제주': 1,
+    '서귀포': 1, '경기': 1, '강원': 1, '충북': 1, '충남': 1, '전북': 1, '전남': 1,
+    '경북': 1, '경남': 1, '제주도': 1
+  };
+
+  function maskHangulWord(w) {
+    var ch = w.split('');
+    var n = ch.length;
+    if (n < 2 || n > 4) return null;
+    if (n === 2) return ch[0] + '*';
+    return ch[0] + new Array(n - 1).join('*') + ch[n - 1];
+  }
+
+  function maskLatinWord(w) {
+    var ch = w.split('');
+    var n = ch.length;
+    if (n < 3) return null;
+    return ch[0] + new Array(n - 1).join('*') + ch[n - 1];
+  }
+
+  function maskReviewName(name) {
+    var raw = String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
+    if (!raw) return raw;
+    /* 이미 별표·O·○·ㅇ로 가려 둔 이름은 그대로 둔다 */
+    if (/[*○ㅇ]/.test(raw) || /[가-힣]O|O[가-힣]/.test(raw)) return raw;
+    /* 일반 호칭·익명 표현은 그대로 둔다 */
+    if (/익명|고객님|차주님|회원님|비공개|미기재|주인님/.test(raw)) return raw;
+    var tokens = raw.split(' ');
+    for (var i = tokens.length - 1; i >= 0; i--) {
+      var t = tokens[i];
+      if (/님$/.test(t)) continue;
+      var m = null;
+      if (/^[가-힣]{2,4}$/.test(t) && !REVIEW_REGION[t]) m = maskHangulWord(t);
+      else if (/^[A-Za-z][A-Za-z'’\-]{2,}$/.test(t)) m = maskLatinWord(t);
+      if (m) {
+        tokens[i] = m;
+        return tokens.join(' ');
+      }
+    }
+    return raw;
+  }
+
   function kstMonth(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
@@ -1784,7 +1834,7 @@
         '<span class="tst-badge">' + esc(badge) + '</span>' + del +
       '</div>' +
       '<p class="tst-quote">“' + esc(r.content) + '”</p>' +
-      '<p class="tst-meta"><b>' + esc(r.car_service) + '</b><br>' + esc(r.name) + (month ? ' · ' + esc(month) : '') + '</p>' +
+      '<p class="tst-meta"><b>' + esc(r.car_service) + '</b><br>' + esc(maskReviewName(r.name)) + (month ? ' · ' + esc(month) : '') + '</p>' +
     '</article>';
   }
 
