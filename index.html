@@ -486,6 +486,7 @@
   .m-desc b{color:var(--ink);font-weight:700}
   .gallery{display:grid;gap:8px}
   .gallery img{width:100%;height:auto;border-radius:12px;background:var(--cream-2)}
+  .gallery img.wide{grid-column:1/-1}
   .m-links{display:grid;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
   .m-links a{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-2);padding:8px 0}
   .m-links a span{color:var(--muted);font-weight:600;font-size:11.5px}
@@ -1473,7 +1474,7 @@
         ['assets/g-i8-1.jpg', '지하주차장 버터플라이 도어 오픈 정면'],
         ['assets/g-i8-3.jpg', '측면 외관 · 도어 오픈'],
         ['assets/g-i8-2.jpg', '리어 · 테일램프 점등'],
-        ['assets/g-i8-4.jpg', '도막(페인트) 두께 측정'],
+        ['assets/g-i8-4.jpg', '도막(페인트) 두께 측정', 'wide'],
         ['assets/g-i8-5.jpg', '주행 테스트 · 실내 대시보드'],
         ['assets/g-i8-6.jpg', 'BMW 전용 진단기 전체 시스템 스캔']
       ]
@@ -1572,6 +1573,7 @@
       el.alt = data.title + ' — ' + img[1];
       el.loading = 'lazy';
       el.decoding = 'async';
+      if (img[2] === 'wide') el.className = 'wide';
       mGallery.appendChild(el);
     });
     modal.classList.add('open');
